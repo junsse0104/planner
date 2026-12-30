@@ -1,5 +1,5 @@
 // 인터넷이 없어도 열리게 하는 보관함. 파일을 고치면 아래 번호를 올린다.
-const CACHE = "planner-v6";
+const CACHE = "planner-v7";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {

@@ -1018,7 +1018,7 @@ function renderLook(){
 const HABIT_IDEAS = ["운동 30분", "독서 20쪽", "취미 1시간", "스트레칭 10분", "영단어 30개", "일기 3줄", "물 8잔"];
 const DDAY_IDEAS = ["개학", "중간고사", "기말고사", "모의고사", "수능"];
 const SUBJECT_COLORS = ["#c39bd3", "#f0b27a", "#76d7c4", "#f7a1c4", "#a3b4f7", "#d4c26a"];
-// 받침이 있으면 '아', 없으면 '야' (준서야, 민준아)
+// 받침이 있으면 '아', 없으면 '야' (하늘아 / 바다야 같은 꼴)
 function callName(n){
   if (!n) return "";
   const c = n.charCodeAt(n.length - 1);
@@ -1060,7 +1060,7 @@ function renderWelcome(){
     ["같이 할 친구를 골라요", "계절마다 바뀌게 두면 봄 토끼, 여름 고양이, 가을 강아지, 겨울 물범이 차례로 나와요."]
   ];
   let body = "";
-  if (st === 0) body = `<label class="field">부를 이름<input type="text" class="w-big" data-w="name" value="${esc(n)}" maxlength="10" placeholder="예: 준서" autocomplete="nickname" enterkeyhint="next"></label>`;
+  if (st === 0) body = `<label class="field">부를 이름<input type="text" class="w-big" data-w="name" value="${esc(n)}" maxlength="10" placeholder="예: 하늘" autocomplete="nickname" enterkeyhint="next"></label>`;
   if (st === 1) body = `
     <div class="w-label">D-day</div>
     <div class="w-chips">${DDAY_IDEAS.map(x => `<button class="w-chip ${W.ddayLabel === x ? "on" : ""}" data-act="wdday" data-v="${x}">${x}</button>`).join("")}</div>
@@ -1144,7 +1144,7 @@ function renderSettings(){
     <div>
       <div class="box">
         <div class="box-title">내 정보 <small>이 기기 안에만 저장돼요</small></div>
-        <label class="field">부를 이름<input data-profile="name" value="${esc((S.profile || {}).name || "")}" maxlength="10" placeholder="예: 준서"></label>
+        <label class="field">부를 이름<input data-profile="name" value="${esc((S.profile || {}).name || "")}" maxlength="10" placeholder="예: 하늘"></label>
         <label class="field">이번 목표 한 줄<input data-profile="goal" value="${esc((S.profile || {}).goal || "")}" maxlength="40" placeholder="예: 수학 2등급에서 1등급으로"></label>
         <label class="field">하루 공부 목표<select data-profile="dailyGoal">${[0,60,120,180,240,300,360,420,480,600].map(m => `<option value="${m}" ${((S.profile || {}).dailyGoal || 0) === m ? "selected" : ""}>${m ? m/60 + "시간" : "정하지 않기"}</option>`).join("")}</select></label>
         <div class="btnrow"><button class="ghost" data-act="welcome">처음 화면 다시 하기</button></div>
