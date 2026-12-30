@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ff6680">
+<meta name="robots" content="noindex, nofollow">
 <meta name="description" content="주간 공부 계획, 습관 도장, 독서 기록을 한 곳에">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -152,6 +153,54 @@ details.donebooks summary{cursor:pointer;color:var(--sub);font-family:var(--head
 .bar{height:10px;background:var(--soft);border-radius:6px;overflow:hidden;margin-top:16px}
 .bar i{display:block;height:100%;background:var(--accent);border-radius:6px}
 .bar-cap{font-size:12px;color:var(--mute);margin-top:6px}
+.goalcap{margin-top:10px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub)}
+.goalcap b{color:var(--accent-ink)}
+.goalcap .ring{width:22px;height:22px;border-radius:50%;flex:none;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--line) 0)}
+.goal-line{margin-top:8px;font-size:13px;color:var(--accent-ink);font-family:var(--head);font-weight:700}
+
+/* 처음 화면 */
+body.onb header.top{display:none}
+.welcome{min-height:calc(100dvh - 40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;padding:24px 0}
+.w-hero{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.w-hero .mascot{width:min(300px,70%);height:auto;aspect-ratio:1}
+.w-hero .bubble{font-size:16px}
+.w-card{background:var(--card);border-radius:28px;box-shadow:var(--shadow);padding:30px 30px 24px}
+.w-step{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.w-dots{display:flex;gap:5px}.w-dots i{width:22px;height:6px;border-radius:3px;background:var(--line)}.w-dots i.on{background:var(--accent)}
+.w-title{font-family:var(--head);font-weight:700;font-size:clamp(34px,6vw,76px);line-height:1.12;margin:0 0 8px;letter-spacing:-.5px;word-break:keep-all}
+.w-sub{color:var(--sub);margin:0 0 22px;font-size:15px;word-break:keep-all}
+.w-card .field{color:var(--sub)}
+.w-card input[type=text],.w-card input[type=date],.w-card input[type=time]{width:100%;font-size:18px;padding:14px 16px}
+.w-big{font-family:var(--head)!important;font-size:26px!important}
+.w-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.w-chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;font-family:var(--head);font-weight:700;font-size:14px}
+.w-chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.w-label{font-size:13px;color:var(--sub);margin:4px 0 8px}
+.w-btns{display:flex;gap:10px;margin-top:26px;align-items:center}
+.w-btns .primary{flex:1;padding:15px;font-size:17px;border-radius:16px}
+.w-skip{margin-left:auto;background:none;border:0;color:var(--mute);font-size:13px;text-decoration:underline}
+.w-picks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.w-picks .pick{padding:8px 4px}
+.w-note{font-size:12px;color:var(--mute);margin-top:14px}
+@media (max-width:760px){
+  .welcome{grid-template-columns:1fr;gap:6px;align-items:start;align-content:start;min-height:0;padding:10px 0}
+  .w-hero{flex-direction:row;text-align:left;gap:10px}
+  .w-hero .mascot{width:96px;flex:none}
+  .w-card{padding:22px 18px 18px;border-radius:24px}
+  .w-picks{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* 휴대폰 가로: 높이가 낮으니 줄인다 */
+@media (orientation:landscape) and (max-height:520px){
+  .welcome{min-height:0;padding:8px 0;gap:20px;align-items:start}
+  .w-hero{padding-top:20px}
+  .w-hero .mascot{width:min(170px,60%)}
+  .w-card{padding:18px 22px 16px}
+  .w-title{font-size:30px;margin-bottom:4px}
+  .w-sub{margin-bottom:12px;font-size:13px}
+  .w-btns{margin-top:12px}
+  .w-btns .primary{padding:11px}
+  .w-card input[type=text],.w-card input[type=date],.w-card input[type=time]{padding:10px 14px}
+}
 .sunday{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--accent-soft);border-radius:var(--r);padding:14px 16px;font-size:14px}
 .sunday b{color:var(--accent)}
 .sunday .primary{margin-left:auto;background:var(--accent);padding:8px 14px}
@@ -334,7 +383,8 @@ dialog::backdrop{background:rgba(20,20,20,.35)}
 @media (max-width:620px){
   .sheet{padding:4px 14px 40px}
   header.top{flex-wrap:wrap;gap:8px 10px;padding:10px 0 6px}
-  .brand{flex:1;font-size:17px}
+  .brand{flex:1 1 0;font-size:17px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .tabs{flex:none}
   .tabs button{padding:7px 10px;font-size:13px}
   .nav{order:3;flex-basis:100%;justify-content:space-between;background:var(--card);border-radius:16px;padding:6px}
   .nav .arrow{background:var(--soft)}
@@ -515,7 +565,7 @@ function applyLook(){
   else if (L.bg === "season") root.classList.add("bg-" + s);
   else if (L.bg !== "plain") root.classList.add("bg-" + L.bg);
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = acc;
-  const b = document.querySelector(".brand"); if (b) b.textContent = SEASONS[s].name + " 공부 플래너";
+  const b = document.querySelector(".brand"); if (b) b.textContent = (S.profile && S.profile.name ? S.profile.name + "의 " : "") + SEASONS[s].name + " 플래너";
 }
 // 올린 사진을 줄여서 저장 (휴대폰 사진은 몇 MB라 그대로 넣으면 저장 공간이 넘친다)
 function shrinkImage(file, max, png){
@@ -653,7 +703,11 @@ function render(){
   const nav = document.getElementById("nav"), label = document.getElementById("navLabel"), tb = document.getElementById("todayBtn");
   document.querySelector("header.top").classList.toggle("nonav", view === "set" || view === "look");
   applyLook();
-  if (view === "look") {
+  document.body.classList.toggle("onb", view === "welcome");
+  if (view === "welcome") {
+    main.innerHTML = renderWelcome();
+    const first = main.querySelector("[data-w]"); if (first && W.step === 0 && !first.value) setTimeout(() => first.focus(), 50);
+  } else if (view === "look") {
     main.innerHTML = renderLook();
   } else if (view === "day") {
     label.textContent = `${fmtMD(cur)} (${DOW[dow(cur)]})`;
@@ -687,6 +741,8 @@ function renderDay(){
   const done = tasks.filter(t => t.done).length;
   const st = day.studied;
   const pct = planned ? Math.min(100, Math.round((st || 0) / planned * 100)) : 0;
+  const goalMin = (S.profile && S.profile.dailyGoal) || 0;
+  const goalPct = goalMin ? Math.min(100, Math.round((st || 0) / goalMin * 100)) : 0;
   const dd = diffDays(d, S.settings.ddayDate);
   const ddText = dd > 0 ? ["-", dd] : dd === 0 ? ["-", "DAY"] : ["+", -dd];
   const movedIn = tasks.filter(t => t.movedFrom && !t.done).length;
@@ -736,6 +792,7 @@ function renderDay(){
         </div>
         <div class="bar"><i style="width:${pct}%"></i></div>
         <div class="bar-cap">${planned ? `계획한 시간의 ${pct}%를 공부했어요` : "할 일을 넣으면 계획 대비 몇 %인지 보여 줘요"}</div>
+        ${goalMin ? `<div class="goalcap"><span class="ring" style="--p:${goalPct}"></span><span>하루 목표 ${fmtMin(goalMin)} · ${(st || 0) >= goalMin ? "<b>오늘 목표를 채웠어요</b>" : `<b>${fmtMin(goalMin - (st || 0))}</b> 남았어요`}</span></div>` : ""}
       </div>
       ${sunday}
       <div class="box o-tasks">
@@ -773,6 +830,7 @@ function renderDay(){
         ${look().line && charHTML() ? `<div class="bubble">${esc(look().line)}</div>` : ""}
         <div class="dday-num"><span>D</span><span>${ddText[0]}</span><span class="n">${ddText[1]}</span></div>
         <div class="dday-cap">${esc(S.settings.ddayLabel)}까지 · ${fmtMD(S.settings.ddayDate)} <button class="mini" data-act="goset">바꾸기</button></div>
+        ${S.profile && S.profile.goal ? `<div class="goal-line">목표 · ${esc(S.profile.goal)}</div>` : ""}
       </div>
     </div>
     <div class="box o-habit">
@@ -956,6 +1014,110 @@ function renderLook(){
   </section>`;
 }
 
+/* ---------- 처음 화면: 이름 · 목표 · 하루 · 과목과 습관 · 친구 ---------- */
+const HABIT_IDEAS = ["운동 30분", "독서 20쪽", "취미 1시간", "스트레칭 10분", "영단어 30개", "일기 3줄", "물 8잔"];
+const DDAY_IDEAS = ["개학", "중간고사", "기말고사", "모의고사", "수능"];
+const SUBJECT_COLORS = ["#c39bd3", "#f0b27a", "#76d7c4", "#f7a1c4", "#a3b4f7", "#d4c26a"];
+// 받침이 있으면 '아', 없으면 '야' (준서야, 민준아)
+function callName(n){
+  if (!n) return "";
+  const c = n.charCodeAt(n.length - 1);
+  if (c < 0xAC00 || c > 0xD7A3) return n;
+  return n + ((c - 0xAC00) % 28 ? "아" : "야");
+}
+let W = null;   // 처음 화면에서 고르는 중인 값 (끝내기 전까지는 저장하지 않음)
+function startWelcome(){
+  const s = S.settings, p = S.profile || {};
+  W = { step:0, name:p.name || "", goal:p.goal || "", dailyGoal:p.dailyGoal ?? 180,
+        ddayLabel:s.ddayLabel, ddayDate:s.ddayDate, wake:s.wake,
+        subjects: DEFAULT_SUBJECTS.concat(s.subjects.filter(x => !DEFAULT_SUBJECTS.some(d => d.id === x.id))).map(x => ({...x, on: s.subjects.some(y => y.id === x.id)})),
+        habits: Array.from(new Set(s.habits.map(h => h.name).concat(HABIT_IDEAS))).map(n => ({name:n, on: s.habits.some(h => h.name === n)})),
+        char: look().char === "photo" ? "season" : look().char };
+  view = "welcome";
+}
+function readWelcome(){   // 지금 단계 입력칸 값을 W에 옮겨 둔다
+  const v = k => { const el = document.querySelector(`[data-w="${k}"]`); return el ? el.value.trim() : null; };
+  const name = v("name"); if (name !== null) W.name = name.slice(0, 10);
+  const goal = v("goal"); if (goal !== null) W.goal = goal.slice(0, 40);
+  const dl = v("ddayLabel"); if (dl !== null) W.ddayLabel = dl || "D-day";
+  const dd = v("ddayDate"); if (dd) W.ddayDate = dd;
+  const wk = v("wake"); if (wk) W.wake = wk;
+  const ns = v("newSubj"); if (ns) {
+    ns.split(/[,\s]+/).filter(Boolean).forEach((n, i) => { if (!W.subjects.some(x => x.name === n)) W.subjects.push({id:"s" + newId(), name:n.slice(0, 8), color:SUBJECT_COLORS[(W.subjects.length + i) % SUBJECT_COLORS.length], on:true}); });
+    document.querySelector('[data-w="newSubj"]').value = "";
+  }
+  const nh = v("newHabit"); if (nh && !W.habits.some(x => x.name === nh)) W.habits.push({name:nh.slice(0, 14), on:true});
+}
+function renderWelcome(){
+  const n = W.name, steps = 5, st = W.step;
+  const char = (W.char === "none" ? "" : (CHARS[W.char === "season" ? seasonOf() : W.char] || {}).svg) || "";
+  const hello = n ? `${callName(n)}, 반가워!` : "반가워요!";
+  const titles = [
+    ["뭐라고 불러 줄까요?", "플래너가 부를 이름이에요. 이름과 목표는 이 휴대폰 안에만 저장돼요."],
+    [`${n ? callName(n) + ", " : ""}무엇을 향해 달려요?`, "D-day와 이번 목표 한 줄을 정해요. 나중에 설정에서 바꿀 수 있어요."],
+    ["하루에 얼마나 공부할까요?", "실제로 공부한 시간을 적으면 이 목표에 얼마나 찼는지 보여 줘요."],
+    ["무엇을 공부하고, 매일 무엇을 할까요?", "누르면 켜지고 꺼져요. 습관은 하루 화면에서 도장을 찍어요."],
+    ["같이 할 친구를 골라요", "계절마다 바뀌게 두면 봄 토끼, 여름 고양이, 가을 강아지, 겨울 물범이 차례로 나와요."]
+  ];
+  let body = "";
+  if (st === 0) body = `<label class="field">부를 이름<input type="text" class="w-big" data-w="name" value="${esc(n)}" maxlength="10" placeholder="예: 준서" autocomplete="nickname" enterkeyhint="next"></label>`;
+  if (st === 1) body = `
+    <div class="w-label">D-day</div>
+    <div class="w-chips">${DDAY_IDEAS.map(x => `<button class="w-chip ${W.ddayLabel === x ? "on" : ""}" data-act="wdday" data-v="${x}">${x}</button>`).join("")}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <label class="field">이름<input type="text" data-w="ddayLabel" value="${esc(W.ddayLabel)}" maxlength="12"></label>
+      <label class="field">날짜<input type="date" data-w="ddayDate" value="${esc(W.ddayDate)}"></label>
+    </div>
+    <label class="field">이번 목표 한 줄<input type="text" data-w="goal" value="${esc(W.goal)}" maxlength="40" placeholder="예: 수학 2등급에서 1등급으로"></label>`;
+  if (st === 2) body = `
+    <div class="w-label">하루 공부 목표</div>
+    <div class="w-chips">${[60,120,180,240,300,360,480].map(m => `<button class="w-chip ${W.dailyGoal === m ? "on" : ""}" data-act="wgoal" data-v="${m}">${m/60}시간</button>`).join("")}<button class="w-chip ${!W.dailyGoal ? "on" : ""}" data-act="wgoal" data-v="0">정하지 않기</button></div>
+    <label class="field">일어나는 시각 <small>이 시각에 그날 계획을 보여 줘요 (플래너가 열려 있을 때)</small><input type="time" data-w="wake" value="${esc(W.wake)}"></label>`;
+  if (st === 3) body = `
+    <div class="w-label">공부할 과목</div>
+    <div class="w-chips">${W.subjects.map((x, i) => `<button class="w-chip ${x.on ? "on" : ""}" data-act="wsubj" data-i="${i}">${esc(x.name)}</button>`).join("")}</div>
+    <label class="field">더 넣을 과목 <small>쉼표로 여러 개</small><input type="text" data-w="newSubj" placeholder="예: 물리, 화학" maxlength="40"></label>
+    <div class="w-label">매일 할 습관</div>
+    <div class="w-chips">${W.habits.map((x, i) => `<button class="w-chip ${x.on ? "on" : ""}" data-act="whabit" data-i="${i}">${esc(x.name)}</button>`).join("")}</div>
+    <label class="field">직접 넣을 습관<input type="text" data-w="newHabit" placeholder="예: 줄넘기 300개" maxlength="14"></label>`;
+  if (st === 4) body = `
+    <div class="w-picks">${[["season", "계절마다"]].concat(Object.entries(CHARS).map(([k, c]) => [k, c.short]), [["none", "없음"]]).map(([k, label]) => {
+      const svg = k === "none" ? '<span class="plus" style="font-size:14px">없음</span>' : (CHARS[k === "season" ? seasonOf() : k]).svg;
+      return `<button class="pick ${W.char === k ? "on" : ""}" data-act="wchar" data-k="${k}" aria-pressed="${W.char === k}"><span class="pv">${svg}</span>${label}</button>`; }).join("")}</div>
+    <p class="w-note">내 사진으로 된 캐릭터는 시작한 뒤 꾸미기 탭에서 올릴 수 있어요.</p>`;
+  return `<section class="welcome">
+    <div class="w-hero">${char ? `<div class="mascot">${char}</div>` : ""}<div class="bubble">${esc(hello)}${st === 4 && n ? ` 오늘도 한 칸씩 채워 보자` : ""}</div></div>
+    <div class="w-card">
+      <div class="w-step"><span class="w-dots">${Array.from({length:steps}, (_, i) => `<i class="${i <= st ? "on" : ""}"></i>`).join("")}</span>${st + 1} / ${steps}
+        ${S.profile ? `<button class="w-skip" data-act="wclose">닫기</button>` : `<button class="w-skip" data-act="wdone">건너뛰고 바로 시작</button>`}</div>
+      <h1 class="w-title">${esc(titles[st][0])}</h1>
+      <p class="w-sub">${titles[st][1]}</p>
+      ${body}
+      <div class="w-btns">
+        ${st ? `<button class="ghost" data-act="wback">이전</button>` : ""}
+        <button class="primary" data-act="${st === steps - 1 ? "wdone" : "wnext"}">${st === steps - 1 ? "플래너 시작하기" : "다음"}</button>
+      </div>
+    </div>
+  </section>`;
+}
+function finishWelcome(){
+  readWelcome();
+  const s = S.settings;
+  // 할 일이 붙어 있는 과목은 꺼도 지우지 않는다
+  const used = new Set(Object.values(S.days).flatMap(d => (d.tasks || []).map(t => t.subject)));
+  const subs = W.subjects.filter(x => x.on || used.has(x.id)).map(({on, ...x}) => x);
+  if (subs.length) s.subjects = subs;
+  s.habits = W.habits.filter(x => x.on).map(x => s.habits.find(h => h.name === x.name) || {id:"h" + newId(), name:x.name});
+  s.ddayLabel = W.ddayLabel || "D-day"; s.ddayDate = W.ddayDate; s.wake = W.wake;
+  const L = look(); L.char = W.char;
+  const oldDefault = !S.profile && L.line === LOOK0.line;
+  if (W.name && (oldDefault || (S.profile && L.line === `${callName(S.profile.name)}, 오늘도 한 칸씩 채워 보자`))) L.line = `${callName(W.name)}, 오늘도 한 칸씩 채워 보자`;
+  S.profile = {name:W.name, goal:W.goal, dailyGoal:W.dailyGoal, since:(S.profile && S.profile.since) || today()};
+  W = null; view = "day"; cur = today();
+  save(); render(); scrollTo(0, 0);
+  toast(S.profile.name ? `${callName(S.profile.name)}, 시작해 볼까?` : "시작해 볼까요?");
+}
+
 /* ---------- 앱으로 설치 ---------- */
 let installEvt = null;
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; if (view === "set") render(); });
@@ -980,6 +1142,13 @@ function renderSettings(){
   const s = S.settings, perm = notifState();
   return `<section class="set">
     <div>
+      <div class="box">
+        <div class="box-title">내 정보 <small>이 기기 안에만 저장돼요</small></div>
+        <label class="field">부를 이름<input data-profile="name" value="${esc((S.profile || {}).name || "")}" maxlength="10" placeholder="예: 준서"></label>
+        <label class="field">이번 목표 한 줄<input data-profile="goal" value="${esc((S.profile || {}).goal || "")}" maxlength="40" placeholder="예: 수학 2등급에서 1등급으로"></label>
+        <label class="field">하루 공부 목표<select data-profile="dailyGoal">${[0,60,120,180,240,300,360,420,480,600].map(m => `<option value="${m}" ${((S.profile || {}).dailyGoal || 0) === m ? "selected" : ""}>${m ? m/60 + "시간" : "정하지 않기"}</option>`).join("")}</select></label>
+        <div class="btnrow"><button class="ghost" data-act="welcome">처음 화면 다시 하기</button></div>
+      </div>
       ${installHTML()}
       <div class="box">
         <div class="box-title">D-day</div>
@@ -1130,6 +1299,19 @@ document.addEventListener("click", e => {
   const a = e.target.closest("[data-act]");
   if (!a || a.matches("input")) return;
   const act = a.dataset.act;
+  if (act[0] === "w" && W) {   // 처음 화면
+    if (act === "wnext") { readWelcome(); W.step++; render(); scrollTo(0, 0); }
+    else if (act === "wback") { readWelcome(); W.step--; render(); scrollTo(0, 0); }
+    else if (act === "wdone") finishWelcome();
+    else if (act === "wclose") { W = null; view = "set"; render(); }
+    else if (act === "wdday") { readWelcome(); W.ddayLabel = a.dataset.v; render(); }
+    else if (act === "wgoal") { readWelcome(); W.dailyGoal = +a.dataset.v; render(); }
+    else if (act === "wsubj") { readWelcome(); W.subjects[+a.dataset.i].on = !W.subjects[+a.dataset.i].on; render(); }
+    else if (act === "whabit") { readWelcome(); W.habits[+a.dataset.i].on = !W.habits[+a.dataset.i].on; render(); }
+    else if (act === "wchar") { W.char = a.dataset.k; render(); }
+    return;
+  }
+  if (act === "welcome") { startWelcome(); render(); scrollTo(0, 0); return; }
   if (act === "prev" || act === "next") {
     const k = act === "prev" ? -1 : 1;
     if (view === "day") cur = addDays(cur, k); else weekStart = addDays(weekStart, 7*k);
@@ -1221,6 +1403,13 @@ document.addEventListener("change", e => {
       render();
       if (k) { const n = document.querySelector(`[data-studied=${k}]`); n.focus(); n.select(); }
     }, 0);
+  } else if (el.dataset.profile) {
+    const p = S.profile || (S.profile = {name:"", goal:"", dailyGoal:0, since:today()});
+    const k = el.dataset.profile, oldName = p.name;
+    p[k] = k === "dailyGoal" ? +el.value : el.value.trim();
+    // 캐릭터 한마디가 예전 이름으로 된 기본 문장이면 새 이름으로 바꿔 준다
+    if (k === "name" && look().line === `${callName(oldName)}, 오늘도 한 칸씩 채워 보자`) look().line = p.name ? `${callName(p.name)}, 오늘도 한 칸씩 채워 보자` : LOOK0.line;
+    save(); render(); toast("저장했어요.");
   } else if (el.dataset.set) {
     const k = el.dataset.set;
     if (k === "alarmOn") S.settings.alarmOn = el.checked;
@@ -1366,13 +1555,22 @@ function tick(){
     const follow = view === "day" && cur === lastToday;
     lastToday = t; rollover();
     if (follow) cur = t;
-    if (!document.querySelector("dialog[open]") && !document.activeElement.closest("textarea,input")) render();
+    if (view !== "welcome" && !document.querySelector("dialog[open]") && !document.activeElement.closest("textarea,input")) render();
   }
   checkAlarm();
 }
 rollover();
+if (!S.profile) startWelcome();   // 처음 연 사람은 이름과 목표부터
 render();
 checkAlarm();
+// 처음 화면 입력칸에서 Enter = 다음
+document.addEventListener("keydown", e => {
+  if (e.key !== "Enter" || !W || !e.target.matches("[data-w]") || e.isComposing) return;
+  e.preventDefault();
+  const k = e.target.dataset.w;
+  if (k === "newSubj" || k === "newHabit") { readWelcome(); render(); const n = document.querySelector(`[data-w="${k}"]`); if (n) n.focus(); return; }
+  const b = document.querySelector('[data-act="wnext"],[data-act="wdone"].primary'); if (b) b.click();
+});
 setInterval(tick, 15000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
 
